@@ -10,11 +10,11 @@ Use Node.js 22 or newer. Run `npm install`, copy `.env.example` to `.env.local`,
 
 Create a Google Cloud project, enable the Google Sheets API, and create a service account with a JSON key. Set `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` from that key, and `GOOGLE_SPREADSHEET_ID` from the spreadsheet URL. Never commit the key file. A quoted environment value with escaped `\n` in the private key is supported.
 
-Create an empty tab named **Orders** and share the spreadsheet with the service account email as Editor. The application initializes the header row. If using another tab, change `GOOGLE_SHEET_TAB`. Leave the A:P column order unchanged. Customer values are written as RAW to prevent spreadsheet formula injection.
+Create a tab named **order** (or set `GOOGLE_SHEET_TAB` to the exact existing tab name) and share the spreadsheet with the service account email as Editor. The application initializes the header row. It tolerates a singular/plural mismatch such as `order` vs `orders` when there is exactly one matching tab. Leave the A:P column order unchanged. Customer values are written as RAW to prevent spreadsheet formula injection.
 
 ## Gmail setup
 
-Enable 2-Step Verification on the sending Google account and generate an App Password (where supported). Set `SMTP_PASSWORD` to the App Password, not the normal Gmail password. `SMTP_USER` and `EMAIL_FROM` should match the authenticated Gmail account unless you configure an authorized Gmail sending alias. Defaults in `.env.example` use metsnepal.services@gmail.com for owner notifications and reply-to. All keys stay on the server.
+Enable 2-Step Verification on the sending Google account and generate an App Password (where supported). Set `SMTP_PASSWORD` to the App Password, not the normal Gmail password. `SMTP_USER` and `EMAIL_FROM` should match the authenticated Gmail account unless you configure an authorized Gmail sending alias. The owner order notice goes to `support_rental@metsnepal.com`; customer confirmations go to the email entered at checkout. All keys stay on the server. The private-key parser accepts a raw PEM, escaped newline PEM, or a JSON `private_key` field copied into the environment variable.
 
 ## Product assets and copy
 
