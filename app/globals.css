@@ -79,3 +79,9 @@ header { border-bottom-color: #d3e5ed; }
 
 .error p { color: inherit; margin-bottom: 8px; }
 .error a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.flodesk-popup-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(12,34,31,.62);backdrop-filter:blur(3px)}
+.flodesk-popup-dialog{position:relative;width:min(560px,100%);max-height:min(850px,calc(100dvh - 36px));overflow:auto;border:1px solid rgba(255,255,255,.45);border-radius:14px;background:#f3d9dd;box-shadow:0 24px 80px rgba(0,0,0,.28);padding:42px 14px 12px}
+.flodesk-popup-close{position:absolute;z-index:1;right:12px;top:10px;width:34px;height:34px;border:1px solid rgba(23,62,59,.25);border-radius:50%;background:rgba(255,255,255,.82);color:#173e3b;font-size:25px;line-height:1}
+.flodesk-popup-frame{display:block;width:100%;height:min(700px,calc(100dvh - 120px));border:0;background:transparent}
+.flodesk-popup-note{margin:0;padding:0 16px 8px;text-align:center;font-size:10px;line-height:1.5}
+@media(max-width:600px){.flodesk-popup-backdrop{padding:10px}.flodesk-popup-dialog{max-height:calc(100dvh - 20px);padding:40px 8px 8px;border-radius:10px}.flodesk-popup-frame{height:calc(100dvh - 110px)}.flodesk-popup-note{padding-inline:10px;font-size:9px}}
