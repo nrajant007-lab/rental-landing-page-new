@@ -94,3 +94,22 @@ header { border-bottom-color: #d3e5ed; }
 .local-rental .rental-contact{font-size:14px;margin:16px 0 0}
 .local-rental .rental-contact a{color:#086374;text-decoration:underline;white-space:nowrap}
 @media(max-width:480px){.hero .local-rental h1{font-size:clamp(31px,8.8vw,40px)}.local-rental .rental-total{font-size:15px}}
+
+.rental-actions,.rent-dock,.rent-chat,.rent-call{display:flex;align-items:center;gap:9px}
+.rental-actions{margin-top:18px;flex-wrap:wrap}
+.rental-actions .button{margin:0;min-height:52px}
+.rent-chat,.rent-call{justify-content:center;background:#087747;color:white;border-radius:30px;font-size:14px;font-weight:600;padding:12px 18px;min-height:46px;text-decoration:none}
+.rent-chat:hover{background:#065938;color:white}
+.rent-chat.chat-hero{border-radius:6px;min-height:52px}
+.rent-dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:16px;z-index:40}
+.rent-dock a{box-shadow:0 3px 14px #123a4133}
+.rent-call{display:none;background:#0c455e}
+@media(max-width:1050px){header nav .chat-nav{display:none}}
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:90px}
+  .rent-dock{left:12px;right:12px}
+  .rent-dock a{flex:1;padding:12px 6px;min-height:50px}
+  .rent-call{display:flex}
+  .rental-actions .button,.rental-actions .chat-hero{flex:1 1 auto;width:auto;padding:12px 8px;font-size:13px;gap:5px;justify-content:center}
+}
