@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 const seenKey = 'mets-flodesk-signup-seen';
 
 export default function FlodeskSignupPopup() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -42,7 +43,31 @@ export default function FlodeskSignupPopup() {
     };
   }, [open]);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!open || !rootRef.current) return;
+    const host = rootRef.current;
+    let cancelled = false;
+    async function mountForm() {
+      try {
+        const response = await fetch('/flodesk-signup.html', {cache:'no-cache'});
+        if (!response.ok) throw Error('Form unavailable');
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const form = page.querySelector('[data-ff-el="root"]');
+        const fd = (window as Window & {fd?: (cmd:string, config:object)=>void}).fd;
+        if (cancelled) return;
+        if (!form || !fd || form.querySelector('script') ||
+            form.querySelector('form')?.action !== 'https://form.flodesk.com/forms/6b1833fa8a26da2bb949cdf2/submit') throw Error('Form unavailable');
+        host.replaceChildren(document.importNode(form,true));
+        fd('form:handle',{formId:'6b1833fa8a26da2bb949cdf2',rootEl:'.ff-6b1833fa8a26da2bb949cdf2'});
+      } catch {
+        if (!cancelled) host.textContent = 'Unable to load the signup form. Please use the link below.';
+      }
+    }
+    void mountForm();
+    return () => {cancelled = true;};
+  },[open]);
+
+  if (!open) return <div className="consult-open"><button type="button" className="button" onClick={()=>setOpen(true)}>Get a free consultation</button></div>;
 
   return (
     <div className="flodesk-popup-backdrop" onClick={(event) => {
@@ -50,7 +75,8 @@ export default function FlodeskSignupPopup() {
     }}>
       <section className="flodesk-popup-dialog" role="dialog" aria-modal="true" aria-label="Free oxygen concentrator consultation with METS Nepal">
         <button ref={closeRef} className="flodesk-popup-close" type="button" aria-label="Close signup form" onClick={() => setOpen(false)}>×</button>
-        <iframe className="flodesk-popup-frame" src="/flodesk-signup.html" title="Flodesk email signup form" />
+        <div ref={rootRef} className="consult-form" aria-live="polite">Loading signup form…</div>
+        <p className="consult-help">If a verification box appears, tick it and wait for the confirmation page. <a href="/flodesk-signup.html" target="_blank" rel="noopener noreferrer">Open form in a new tab</a></p>
         <p className="flodesk-popup-note">By signing up, you agree to receive consultation and follow-up emails from METS Nepal. You can unsubscribe at any time.</p>
       </section>
     </div>

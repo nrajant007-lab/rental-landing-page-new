@@ -1,3 +1,4 @@
+import './consultation.css';
 import { WhatsApp } from '../components/RentalContact';
 import Showcase from '@/components/Showcase';
 import ProductImage from '@/components/ProductImage';

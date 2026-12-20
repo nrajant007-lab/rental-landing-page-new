@@ -117,3 +117,10 @@ header { border-bottom-color: #d3e5ed; }
 .flodesk-popup-frame{height:min(400px,calc(100dvh - 155px))}
 .flodesk-popup-note{color:#425b68;font-size:12px;padding:6px 0 0}
 @media(max-width:420px){.flodesk-popup-dialog{padding-inline:14px}.flodesk-popup-frame{height:min(442px,calc(100dvh - 166px))}}
+
+.consult-open{text-align:center;padding:0 0 32px}
+.consult-help{font:13px/1.45 Arial,sans-serif;color:#365766;margin:14px 0 4px}
+.consult-help a{text-decoration:underline;color:#00564f}
+.consult-form .fd-form-captcha{justify-content:center!important}
+.consult-form .fd-form-captcha label{cursor:pointer}
+.flodesk-popup-dialog{overscroll-behavior:contain}
