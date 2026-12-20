@@ -113,3 +113,7 @@ header { border-bottom-color: #d3e5ed; }
   .rent-call{display:flex}
   .rental-actions .button,.rental-actions .chat-hero{flex:1 1 auto;width:auto;padding:12px 8px;font-size:13px;gap:5px;justify-content:center}
 }
+.flodesk-popup-dialog{background:white;width:min(490px,100%);padding:48px 22px 16px}
+.flodesk-popup-frame{height:min(400px,calc(100dvh - 155px))}
+.flodesk-popup-note{color:#425b68;font-size:12px;padding:6px 0 0}
+@media(max-width:420px){.flodesk-popup-dialog{padding-inline:14px}.flodesk-popup-frame{height:min(442px,calc(100dvh - 166px))}}

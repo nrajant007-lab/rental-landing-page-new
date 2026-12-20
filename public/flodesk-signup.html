@@ -766,7 +766,22 @@
   }
 </style>
 
-</head>
+<style>
+body{margin:0;background:white}
+[data-ff-el="root"] [class$="__wrapper"],[data-ff-el="root"] form{background:white!important;padding:0!important;border:0!important}
+[data-ff-el="root"] [class$="__container"]{padding:0!important}
+[data-ff-el="root"] [class$="__title"]{margin:0 0 10px!important}
+[data-ff-el="root"] [class$="__title"] div{font:700 clamp(22px,5.8vw,28px)/1.15 Arial,sans-serif!important;letter-spacing:-.6px!important;color:#103e50!important;text-align:left!important}
+[data-ff-el="root"] [class$="__subtitle"]{margin:0 0 16px!important}
+[data-ff-el="root"] [class$="__subtitle"] div{font:15px/1.4 Arial,sans-serif!important;color:#365766!important;text-align:left!important}
+[data-ff-el="fields"] .fd-form-group{margin:0 0 10px!important}
+[data-ff-el="fields"] input.fd-form-control{font:16px Arial!important;color:#153b46!important;background:#f5faf9!important;border:1px solid #a6bdbd!important;border-radius:8px!important;height:48px!important;padding:0 12px!important}
+body [data-ff-el="root"] form [data-ff-el="fields"] input.fd-form-control::placeholder{opacity:1!important;color:#43616c!important}
+[data-ff-el="fields"] .fd-form-label{position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden}
+[data-ff-el="submit"]{background:#08685d!important;border:none!important;border-radius:8px!important;min-height:50px!important}
+[data-ff-el="submit"] span{color:white!important;font:600 16px Arial!important;text-transform:none!important;letter-spacing:0!important}
+[data-ff-el="root"] :focus-visible{outline:2px solid #135f90!important;outline-offset:-2px}
+</style></head>
 <body style="margin:0;background:transparent">
 <div class="ff-6b1833fa8a26da2bb949cdf2" data-ff-el="root" data-ff-version="3" data-ff-type="inline" data-ff-name="inlineNoImage" data-ff-stage="default">
   <!--tpl {% block config %} tpl-->
@@ -777,12 +792,12 @@
       <form class="ff-6b1833fa8a26da2bb949cdf2__form" action="https://form.flodesk.com/forms/6b1833fa8a26da2bb949cdf2/submit" method="post" data-ff-el="form">
         <div class="ff-6b1833fa8a26da2bb949cdf2__title">
           <div style="word-break:break-word">
-            <div data-paragraph="true">Stay Connected</div>
+            <div data-paragraph="true">Get a free oxygen concentrator consultation</div>
           </div>
         </div>
         <div class="ff-6b1833fa8a26da2bb949cdf2__subtitle">
           <div style="min-height: 1.6em">
-            <div></div>
+            <div>Renting or buying? Get help from METS Nepal by email. A 5-litre rental starts at NPR 5,000 per month.</div>
           </div>
         </div>
         <div class="ff-6b1833fa8a26da2bb949cdf2__content fd-form-content" data-ff-el="content">
@@ -790,7 +805,7 @@
             <!--tpl {% block fields %} tpl-->
 
             <div class="ff-6b1833fa8a26da2bb949cdf2__field fd-form-group">
-              <input id="ff-6b1833fa8a26da2bb949cdf2-firstName" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="firstName" placeholder="First name" data-ff-tab="firstName::lastName" />
+              <input id="ff-6b1833fa8a26da2bb949cdf2-firstName" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="firstName" autocomplete="given-name" placeholder="First name" data-ff-tab="firstName::email" />
               <label for="ff-6b1833fa8a26da2bb949cdf2-firstName" class="ff-6b1833fa8a26da2bb949cdf2__label fd-form-label">
                 <div>
                   <div>First name</div>
@@ -799,18 +814,11 @@
             </div>
 
 
-            <div class="ff-6b1833fa8a26da2bb949cdf2__field fd-form-group">
-              <input id="ff-6b1833fa8a26da2bb949cdf2-lastName" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="lastName" placeholder="Last name" data-ff-tab="lastName:firstName:email" />
-              <label for="ff-6b1833fa8a26da2bb949cdf2-lastName" class="ff-6b1833fa8a26da2bb949cdf2__label fd-form-label">
-                <div>
-                  <div>Last name</div>
-                </div>
-              </label>
-            </div>
+
 
 
             <div class="ff-6b1833fa8a26da2bb949cdf2__field fd-form-group">
-              <input id="ff-6b1833fa8a26da2bb949cdf2-email" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="email" placeholder="Email address" data-ff-tab="email:lastName:fields." required />
+              <input id="ff-6b1833fa8a26da2bb949cdf2-email" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="email" maxlength="255" name="email" autocomplete="email" inputmode="email" placeholder="Email address (required)" data-ff-tab="email:firstName:fields.whatsappNumber" required />
               <label for="ff-6b1833fa8a26da2bb949cdf2-email" class="ff-6b1833fa8a26da2bb949cdf2__label fd-form-label">
                 <div>
                   <div>Email address</div>
@@ -820,23 +828,16 @@
 
 
             <div class="ff-6b1833fa8a26da2bb949cdf2__field fd-form-group">
-              <input id="ff-6b1833fa8a26da2bb949cdf2-IjSlhIGiQB" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="fields." placeholder="whatsapp number" data-ff-tab="fields.:email:fields." required />
+              <input id="ff-6b1833fa8a26da2bb949cdf2-IjSlhIGiQB" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="fields.whatsappNumber" autocomplete="tel" inputmode="tel" placeholder="WhatsApp number (optional)" data-ff-tab="fields.whatsappNumber:email:submit" />
               <label for="ff-6b1833fa8a26da2bb949cdf2-IjSlhIGiQB" class="ff-6b1833fa8a26da2bb949cdf2__label fd-form-label">
                 <div>
-                  <div>whatsapp number</div>
+                  <div>WhatsApp number (optional)</div>
                 </div>
               </label>
             </div>
 
 
-            <div class="ff-6b1833fa8a26da2bb949cdf2__field fd-form-group">
-              <input id="ff-6b1833fa8a26da2bb949cdf2-sV44uQCvY2" class="ff-6b1833fa8a26da2bb949cdf2__control fd-form-control" type="text" maxlength="255" name="fields." placeholder="machine model" data-ff-tab="fields.:email:fields." required />
-              <label for="ff-6b1833fa8a26da2bb949cdf2-sV44uQCvY2" class="ff-6b1833fa8a26da2bb949cdf2__label fd-form-label">
-                <div>
-                  <div>machine model</div>
-                </div>
-              </label>
-            </div>
+
 
             <input type="text" maxlength="255" name="confirm_email_address" style="display: none" />
             <!--tpl {% endblock %} tpl-->
@@ -845,7 +846,7 @@
 
           <div class="ff-6b1833fa8a26da2bb949cdf2__footer" data-ff-el="footer">
             <button type="submit" class="ff-6b1833fa8a26da2bb949cdf2__button fd-btn" data-ff-el="submit" data-ff-tab="submit">
-              <div><span data-draw-element="editable">Subscribe</span></div>
+              <div><span data-draw-element="editable">Get free consultation</span></div>
             </button>
           </div>
 
@@ -858,7 +859,7 @@
           <div class="ff-6b1833fa8a26da2bb949cdf2__success-message">
             <div>
               <div>
-                <div data-paragraph="true">Thanks! Keep an eye on your inbox for updates.</div>
+                <div data-paragraph="true">Thank you for signing up. Check your inbox and spam folder for the next steps.</div>
               </div>
             </div>
           </div>

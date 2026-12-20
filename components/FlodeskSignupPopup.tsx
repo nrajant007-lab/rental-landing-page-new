@@ -48,10 +48,10 @@ export default function FlodeskSignupPopup() {
     <div className="flodesk-popup-backdrop" onClick={(event) => {
       if (event.target === event.currentTarget) setOpen(false);
     }}>
-      <section className="flodesk-popup-dialog" role="dialog" aria-modal="true" aria-label="Stay connected with METS Nepal">
+      <section className="flodesk-popup-dialog" role="dialog" aria-modal="true" aria-label="Free oxygen concentrator consultation with METS Nepal">
         <button ref={closeRef} className="flodesk-popup-close" type="button" aria-label="Close signup form" onClick={() => setOpen(false)}>×</button>
         <iframe className="flodesk-popup-frame" src="/flodesk-signup.html" title="Flodesk email signup form" />
-        <p className="flodesk-popup-note">By subscribing, you agree to receive occasional email updates. You can unsubscribe at any time.</p>
+        <p className="flodesk-popup-note">By signing up, you agree to receive consultation and follow-up emails from METS Nepal. You can unsubscribe at any time.</p>
       </section>
     </div>
   );
